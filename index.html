@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eaeaea;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            box-shadow: 0 0 10px gray;
+        }
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+        button {
+            background: black;
+            color: white;
+            border: none;
+        }
+        p {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Login</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p id="error"></p>
+</div>
+
+<script>
+    function login() {
+        let user = document.getElementById("username").value.toLowerCase();
+        let pass = document.getElementById("password").value;
+
+        if (user === "mohini" && pass === "1234") {
+            localStorage.setItem("loggedUser", user);
+            window.location.href = "content.html";
+        }
+        else if (user === "bhavesh" && pass === "5678") {
+            localStorage.setItem("loggedUser", user);
+            window.location.href = "content.html";
+        }
+        else if (user === "waheed" && pass === "9012") {
+            localStorage.setItem("loggedUser", user);
+            window.location.href = "content.html";
+        }
+        else {
+            document.getElementById("error").innerText = "Invalid username or password";
+        }
+    }
+</script>
+
+</body>
+</html>
